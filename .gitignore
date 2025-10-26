@@ -1,0 +1,117 @@
+# Power BI Workshop - Git Ignore File
+
+# Power BI Temp Files
+*.tmp
+~$*.pbix
+*.pbix.bak
+
+# Power BI Cache
+.pbi/
+*.pbipt
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Logs
+*.log
+logs/
+
+# Temporary datasets (if using local files)
+*.xlsx.tmp
+*.csv.tmp
+
+# Power BI Desktop working files
+*.pbids
+
+# Credentials (IMPORTANT: Never commit credentials!)
+credentials.json
+*.credentials
+secrets.json
+.env
+*.env
+
+# Large data files (should be referenced, not stored in Git)
+*.csv.large
+*.xlsx.large
+data-imports/
+
+# Power BI Report Server temp files
+*.rpt.tmp
+
+# Backup files
+*.bak
+*.backup
+
+# Node modules (if using any JavaScript tooling)
+node_modules/
+
+# Python virtual environments (if using Python for data prep)
+venv/
+env/
+.venv/
+
+# R workspace files (if using R for data prep)
+.RData
+.Rhistory
+
+# Office temporary files
+~$*
+
+# Windows shortcuts
+*.lnk
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Icon files
+Icon?
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Personal notes (optional)
+notes.txt
+todo.txt
+scratch/
