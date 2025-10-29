@@ -1,0 +1,52 @@
+table Sales
+	lineageTag: 8f5a3c2d-1234-4567-89ab-cdef01234567
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1a2b3c4d-5678-90ab-cdef-1234567890ab
+		sourceColumn: Date
+
+	column Region
+		dataType: string
+		lineageTag: 2a2b3c4d-5678-90ab-cdef-1234567890ab
+		sourceColumn: Region
+
+	column Product
+		dataType: string
+		lineageTag: 2b3c4d5e-6789-01ab-cdef-234567890abc
+		sourceColumn: Product
+
+	column SalesRep
+		dataType: string
+		lineageTag: 2c3d4e5f-6789-01ab-cdef-234567890abc
+		sourceColumn: SalesRep
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3a4d5e6f-7890-12ab-cdef-34567890abcd
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3c4d5e6f-7890-12ab-cdef-34567890abcd
+		sourceColumn: UnitPrice
+
+	column TotalSales
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4d5e6f7g-8901-23ab-cdef-4567890abcde
+		sourceColumn: TotalSales
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("../../datasets/sample-sales-data.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders,{{"Date", type datetime}, {"Region", type text}, {"Product", type text}, {"SalesRep", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"TotalSales", type number}})
+				in
+				    ChangedType
+

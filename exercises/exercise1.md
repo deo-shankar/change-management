@@ -66,8 +66,8 @@ In the VSCode Explorer panel, you should see:
 powerbi-workshop/
 ├── README.md
 ├── .gitignore
-├── reports/
-│   └── (empty - you'll add your report here)
+├── artifacts/
+│   └── SampleDashboard.pbip (sample - you can add your own)
 ├── datasets/
 ├── docs/
 └── exercises/
@@ -112,9 +112,9 @@ If you don't have a dataset ready, create a simple one in Power BI:
 **IMPORTANT:** This is the key step for Git integration!
 
 1. Click **File → Save As**
-2. Navigate to your cloned repository's `reports/` folder:
+2. Navigate to your cloned repository's `artifacts/` folder:
    ```
-   ~/Documents/powerbi-workshop/reports/
+   ~/Documents/powerbi-workshop/artifacts/
    ```
 3. **File name:** `SalesDashboard`
 4. **Save as type:** Select **"Power BI Project (*.pbip)"**
@@ -122,12 +122,12 @@ If you don't have a dataset ready, create a simple one in Power BI:
 
 You should now see a folder structure created:
 ```
-reports/
-└── SalesDashboard.Report/
-    ├── definition/
-    │   ├── pages/
-    │   └── report.json
-    └── .platform
+artifacts/
+└── SalesDashboard.pbip
+    ├── SalesDashboard.Dataset/
+    │   └── definition.pbidataset
+    └── SalesDashboard.Report/
+        └── definition.pbir
 ```
 
 ### Step 7: Review Changes in VSCode
@@ -184,7 +184,7 @@ Created a simple sales dashboard with:
 1. Open your browser
 2. Navigate to your Azure DevOps project or GitHub repository
 3. Go to **Repos** (Azure DevOps) or **Code** (GitHub)
-4. You should see your `reports/` folder with the new files
+4. You should see your `artifacts/` folder with the new files
 5. Click through to view the commit message and changed files
 
 ## Success Criteria

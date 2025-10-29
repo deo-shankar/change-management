@@ -81,7 +81,7 @@ Check the bottom-left corner - it should now say `feature/add-regional-breakdown
 2. Click **File → Open**
 3. Navigate to your repository:
    ```
-   ~/Documents/powerbi-workshop/reports/SalesDashboard.Report/
+   ~/Documents/powerbi-workshop/artifacts/
    ```
 4. Open `SalesDashboard.pbip`
 

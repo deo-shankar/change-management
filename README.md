@@ -14,10 +14,15 @@ This repository contains the structure and materials for practicing Git-based ve
 ```
 powerbi-workshop/
 ├── README.md                 # This file
-├── .gitignore               # Git ignore patterns for Power BI
-├── reports/                 # Power BI reports (.pbip format)
-│   └── sample/              # Sample report for reference
+├── .gitignore               # Git ignore patterns (ignores .pbix, keeps .pbip)
+├── artifacts/               # Power BI reports (.pbip format)
+│   └── SampleDashboard.pbip # Sample .pbip report for reference
+│       ├── SampleDashboard.Dataset/
+│       │   └── definition.pbidataset
+│       └── SampleDashboard.Report/
+│           └── definition.pbir
 ├── datasets/                # Sample datasets for exercises
+│   └── sample-sales-data.csv
 ├── docs/                    # Workshop documentation
 │   ├── setup-guide.md       # Environment setup instructions
 │   ├── git-cheatsheet.md    # Quick Git reference
@@ -114,10 +119,29 @@ Clone → Branch → Edit → Commit → Push → Pull Request → Merge → Dep
 ```
 
 ### Power BI Integration
-- **Old Format (.pbix):** Binary file, not Git-friendly
-- **New Format (.pbip):** Text-based, enables version control
+- **Old Format (.pbix):** Binary file, not Git-friendly ❌ (ignored by .gitignore)
+- **New Format (.pbip):** Text-based, enables version control ✅ (tracked in Git)
 - **Git Sync:** Power BI Service syncs with Git repository
 - **Deployment Pipelines:** Automate Dev → UAT → Prod promotion
+
+### Understanding .pbip Format
+The `.pbip` format is a **folder-based project format** for Power BI:
+- `SampleDashboard.pbip` - Main project file (JSON)
+- `SampleDashboard.Dataset/` - Dataset definition (text-based)
+- `SampleDashboard.Report/` - Report layout (text-based)
+
+**Why .pbip is Git-friendly:**
+- ✅ Text-based files that Git can track line-by-line
+- ✅ Enables meaningful diffs and change tracking
+- ✅ Supports merge conflict resolution
+- ✅ Multiple developers can work on different parts
+
+### .gitignore Configuration
+The `.gitignore` file is configured to:
+- ❌ **Ignore `.pbix` files** - Binary format that cannot be merged
+- ✅ **Track `.pbip` files** - Text-based format for version control
+- ❌ **Ignore temp files** - Cache, logs, and OS-specific files
+- ❌ **Ignore credentials** - Never commit secrets or API keys
 
 ## Branching Strategy
 

@@ -192,7 +192,7 @@ There are different ways to merge:
 **Check the target branch:**
 1. Navigate to **Repos** → **Files** (Azure DevOps) or **Code** tab (GitHub)
 2. Switch to the `dev` branch (or whatever your target was)
-3. Navigate to `reports/SalesDashboard.Report/`
+3. Navigate to `artifacts/SalesDashboard.pbip`
 4. Verify your changes are now in the dev branch!
 
 **Check commit history:**

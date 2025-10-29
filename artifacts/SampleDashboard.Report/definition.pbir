@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../SampleDashboard.Dataset"
+    }
+  },
+  "report": {
+    "pages": [
+      {
+        "name": "ReportSection",
+        "displayName": "Sales Overview",
+        "width": 1280,
+        "height": 720,
+        "visualContainers": [
+          {
+            "name": "VisualContainer1",
+            "position": {
+              "x": 50,
+              "y": 50,
+              "z": 0,
+              "width": 500,
+              "height": 300
+            },
+            "config": {
+              "name": "SalesTable",
+              "singleVisual": {
+                "visualType": "tableEx",
+                "projections": {
+                  "Values": [
+                    {
+                      "queryRef": "Sales.Date"
+                    },
+                    {
+                      "queryRef": "Sales.Region"
+                    },
+                    {
+                      "queryRef": "Sales.Product"
+                    },
+                    {
+                      "queryRef": "Sales.SalesRep"
+                    },
+                    {
+                      "queryRef": "Sales.TotalSales"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "name": "VisualContainer2",
+            "position": {
+              "x": 600,
+              "y": 50,
+              "z": 0,
+              "width": 600,
+              "height": 300
+            },
+            "config": {
+              "name": "SalesChart",
+              "singleVisual": {
+                "visualType": "clusteredBarChart",
+                "projections": {
+                  "Category": [
+                    {
+                      "queryRef": "Sales.Product"
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "queryRef": "Sales.TotalSales"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "config": {
+      "theme": "Default"
+    }
+  }
+}

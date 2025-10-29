@@ -1,5 +1,8 @@
 # Power BI Workshop - Git Ignore File
 
+# Power BI Binary Files (DO NOT commit .pbix - use .pbip instead!)
+*.pbix
+
 # Power BI Temp Files
 *.tmp
 ~$*.pbix
